@@ -1,0 +1,16 @@
+# FRONTEND
+Frontend/todo-app/node_modules/
+Frontend/todo-app/dist/
+Frontend/todo-app/build/
+Frontend/todo-app/.env
+
+# BACKEND
+Backend/Taskify/target/
+Backend/Taskify/bin/
+Backend/Taskify/.classpath
+Backend/Taskify/.project
+Backend/Taskify/.settings/
+
+# GENERAL
+*.log
+.DS_Store

@@ -1,0 +1,64 @@
+<html>
+  <head>
+   <title>My First HTML Page</title>
+  </head>
+  <body>
+    <h1>Hello this is HTML Page</h1>
+  </body>
+</html>
+
+
+Application.properties
+---------------------------------------------------------
+spring.application.name=Taskify
+#server.port=8081 
+spring.mvc.view.prefix=/WEB-INF/jsp/
+spring.mvc.view.suffix=.jsp
+logging.level.org.springframework=info
+logging.level.com.springboot.taskify=info
+
+
+pom.xml
+-------------------------------------------------------------
+  <dependency>
+           <groupId>org.apache.tomcat.embed</groupId>
+           <artifactId>tomcat-embed-jasper</artifactId>
+           <scope>provided</scope>
+        </dependency>
+        
+        
+        
+login page
+----------------------------------------------------------------
+
+package com.springboot.taskify.login;
+
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Controller
+public class LoginController {
+	
+	private Logger logger= LoggerFactory.getLogger(getClass());
+
+	@RequestMapping("login")
+	//http://localhost:8080/login?name=deepu (request param)
+	//model is modelmap is used add to jsp
+	public String gotoLoginPage(@RequestParam  String name, ModelMap model) {
+		model.put("name", name);
+		logger.debug("i want this printed at debug level {}", name);
+		logger.info("i want this printed at info level {}", name);
+		logger.warn("i want this printed at warn level {}", name);
+		System.out.println("Request param is "+name);// this is not recommended for production code
+		return "login";
+	}
+}
+
+
+
